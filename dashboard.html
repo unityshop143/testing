@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPARION | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo">
+                    <span class="logo-icon">S</span>
+                    <span class="logo-text">SPARION</span>
+                </a>
+                <button class="toggle-btn sidebar-toggle" id="sidebarToggle">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="#" data-page="dashboard">
+                            <ion-icon name="grid-outline"></ion-icon>
+                            <span class="link-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" data-page="products">
+                            <ion-icon name="cube-outline"></ion-icon>
+                            <span class="link-text">Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" data-page="customers">
+                            <ion-icon name="people-outline"></ion-icon>
+                            <span class="link-text">Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" data-page="orders">
+                            <ion-icon name="cart-outline"></ion-icon>
+                            <span class="link-text">Orders</span>
+                            <span class="badge">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" data-page="analytics">
+                            <ion-icon name="bar-chart-outline"></ion-icon>
+                            <span class="link-text">Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-divider"></li>
+                    <li class="nav-item">
+                        <a href="#" data-page="settings">
+                            <ion-icon name="settings-outline"></ion-icon>
+                            <span class="link-text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4A4CFF&color=fff" alt="User">
+                    </div>
+                    <div class="user-info">
+                        <h4>Jane Doe</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-box">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" id="global-search" placeholder="Search anything...">
+                </div>
+                <div class="topbar-actions">
+                    <!-- Notification Dropdown -->
+                    <div class="dropdown">
+                        <button class="icon-btn dropdown-toggle">
+                            <ion-icon name="notifications-outline"></ion-icon>
+                            <span class="dot"></span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-header">Notifications</div>
+                            <div class="dropdown-item">
+                                <ion-icon name="cart-outline"></ion-icon> New Order #1234
+                            </div>
+                            <div class="dropdown-item">
+                                <ion-icon name="person-add-outline"></ion-icon> New User Signup
+                            </div>
+                            <div class="dropdown-item">
+                                <ion-icon name="alert-circle-outline"></ion-icon> Server Alert
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Actions -->
+                    <div class="dropdown">
+                        <button class="btn btn-primary small-btn dropdown-toggle">
+                            <ion-icon name="add-outline"></ion-icon> New Product
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item"><ion-icon name="cube-outline"></ion-icon> Physical Product</div>
+                            <div class="dropdown-item"><ion-icon name="cloud-download-outline"></ion-icon> Digital
+                                Product</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-container">
+
+                <!-- DASHBOARD PAGE -->
+                <div id="dashboard" class="page">
+                    <div class="page-header">
+                        <h2>Overview</h2>
+                        <p class="date-display">June 24, 2026</p>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="card-icon blue"><ion-icon name="wallet-outline"></ion-icon></div>
+                            <div class="card-data">
+                                <h3 id="stat-revenue">$0</h3>
+                                <p>Total Revenue</p>
+                                <span class="trend up">+12% <ion-icon name="arrow-up-outline"></ion-icon></span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="card-icon purple"><ion-icon name="cart-outline"></ion-icon></div>
+                            <div class="card-data">
+                                <h3 id="stat-orders">0</h3>
+                                <p>Total Orders</p>
+                                <span class="trend up">+5% <ion-icon name="arrow-up-outline"></ion-icon></span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="card-icon aqua"><ion-icon name="people-outline"></ion-icon></div>
+                            <div class="card-data">
+                                <h3 id="stat-customers">0</h3>
+                                <p>New Customers</p>
+                                <span class="trend down">-2% <ion-icon name="arrow-down-outline"></ion-icon></span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="card-icon orange"><ion-icon name="eye-outline"></ion-icon></div>
+                            <div class="card-data">
+                                <h3 id="stat-views">0</h3>
+                                <p>Page Views</p>
+                                <span class="trend up">+18% <ion-icon name="arrow-up-outline"></ion-icon></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders Table -->
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3>Recent Orders</h3>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#ORD-7829</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="avatar-sm">JD</div>
+                                                <span>John Doe</span>
+                                            </div>
+                                        </td>
+                                        <td>Neon City Pack</td>
+                                        <td>Oct 24, 2025</td>
+                                        <td>$49.00</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td><button class="action-btn" data-action="delete"><ion-icon
+                                                    name="trash-outline"></ion-icon></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-7830</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="avatar-sm">AS</div>
+                                                <span>Alice Smith</span>
+                                            </div>
+                                        </td>
+                                        <td>Cyber UI Kit</td>
+                                        <td>Oct 23, 2025</td>
+                                        <td>$29.00</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td><button class="action-btn" data-action="delete"><ion-icon
+                                                    name="trash-outline"></ion-icon></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-7831</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="avatar-sm">MR</div>
+                                                <span>Mike Ross</span>
+                                            </div>
+                                        </td>
+                                        <td>Ultimate Bundle</td>
+                                        <td>Oct 22, 2025</td>
+                                        <td>$199.00</td>
+                                        <td><span class="status-badge processing">Processing</span></td>
+                                        <td><button class="action-btn" data-action="delete"><ion-icon
+                                                    name="trash-outline"></ion-icon></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-7832</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="avatar-sm">SL</div>
+                                                <span>Sara Lee</span>
+                                            </div>
+                                        </td>
+                                        <td>3D Icons Pack</td>
+                                        <td>Oct 21, 2025</td>
+                                        <td>$15.00</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td><button class="action-btn" data-action="delete"><ion-icon
+                                                    name="trash-outline"></ion-icon></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div> <!-- End Dashboard Page -->
+
+                <!-- Placeholder Pages for Navigation Demo -->
+                <div id="products" class="page hidden">
+                    <div class="page-header">
+                        <h2>Products</h2>
+                    </div>
+                    <p style="color: #666">Product management interface coming soon...</p>
+                </div>
+
+                <div id="orders" class="page hidden">
+                    <div class="page-header">
+                        <h2>Orders</h2>
+                    </div>
+                    <p style="color: #666">Full order history coming soon...</p>
+                </div>
+
+                <div id="customers" class="page hidden">
+                    <div class="page-header">
+                        <h2>Customers</h2>
+                    </div>
+                    <p style="color: #666">Customer database coming soon...</p>
+                </div>
+
+                <div id="analytics" class="page hidden">
+                    <div class="page-header">
+                        <h2>Analytics</h2>
+                    </div>
+                    <p style="color: #666">Advanced charts coming soon...</p>
+                </div>
+
+                <div id="settings" class="page hidden">
+                    <div class="page-header">
+                        <h2>Settings</h2>
+                    </div>
+                    <p style="color: #666">System settings coming soon...</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
